@@ -11,15 +11,28 @@ const SITE = {
     "decides <b>what</b>, <b>where</b>, and <b>when</b> a frozen video diffusion model is guided.",
 
   links: {
-    paper: "#",
-    code: "#"
+    paper: "#",   // TODO: OpenReview / arXiv URL
+    code: "#"     // TODO: code repository URL
   },
 
-  // ---- Authors: kept empty while under double-blind review (page shared by the
-  // ICLR submission and the arXiv version). Add names/BibTeX after notification.
-  authors: [],
-  affiliations: [],
-  authorNote: "Paper under double-blind review",
+  venue: "ICLR 2027",
+
+  // ---- Authors (camera-ready). aff = affiliation ids; mark = †/‡/* footnote marks.
+  authors: [
+    { name: "Minh-Loi Nguyen",  aff: "1,2", mark: "†" },
+    { name: "Xuan-Vu Le",       aff: "1,2", mark: "†" },
+    { name: "Trung-Nghia Le",   aff: "1,2", mark: "‡,*" },
+    { name: "Tam V. Nguyen",    aff: "3" },
+    { name: "Minh-Triet Tran",  aff: "1,2" },
+    { name: "Thanh-Toan Do",    aff: "4", mark: "‡" }
+  ],
+  affiliations: [
+    { id: 1, name: "University of Science, Ho Chi Minh City, Vietnam" },
+    { id: 2, name: "Vietnam National University, Ho Chi Minh City, Vietnam" },
+    { id: 3, name: "University of Dayton, USA" },
+    { id: 4, name: "Monash University, Australia" }
+  ],
+  authorNote: "† Equal contribution   ‡ Co-supervising   * Corresponding author",
 
   abstract:
     "Video diffusion models (VDMs) synthesize photorealistic content, yet they often fail to follow the course " +
@@ -175,3 +188,10 @@ const ABLATION_NOTE =
   "Physics-IQ average; each setting changes one component. Replacing the grounded state graph with a prompt-derived plan " +
   "costs 10.1 points, and matching whole keyframes instead of graph-selected properties costs 7.9.";
 
+/* ---- Citation ---------------------------------------------------------------- */
+const BIBTEX = `@inproceedings{nguyen2027physplan,
+  title     = {{PhysPlan}: Grounded Physical State Reasoning and Graph-Guided Optimization for Physically Plausible Video Generation},
+  author    = {Nguyen, Minh-Loi and Le, Xuan-Vu and Le, Trung-Nghia and Nguyen, Tam V. and Tran, Minh-Triet and Do, Thanh-Toan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}`;

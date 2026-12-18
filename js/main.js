@@ -13,18 +13,25 @@
   $("#heroTagline").innerHTML = SITE.tagline;
   $("#abstractText").innerHTML = SITE.abstract;
   $("#footerLine").textContent = `${SITE.title}: ${SITE.subtitle}.`;
-  $("#authors").innerHTML = SITE.authors.map(a => `<span class="author">${esc(a.name)}</span>`).join("");
+  $("#authors").innerHTML = SITE.authors.map(a => {
+    const sup = [a.aff, a.mark].filter(Boolean).join(",");
+    return `<span class="author">${esc(a.name)}${sup ? `<sup>${esc(sup)}</sup>` : ""}</span>`;
+  }).join("");
+  $("#venue").textContent = SITE.venue || "";
+  if (!SITE.venue) $("#venue").style.display = "none";
   if (!SITE.authors.length) $("#authors").style.display = "none";
   if (!SITE.affiliations.length) $("#affiliations").style.display = "none";
   $("#affiliations").innerHTML = SITE.affiliations.map(f => `<span><sup>${f.id}</sup> ${esc(f.name)}</span>`).join("");
   $("#authorNote").textContent = SITE.authorNote;
   const linkDefs = [
     { k: "paper", label: "Paper", primary: true },
-    { k: "code", label: "Code" }
+    { k: "code", label: "Code" },
+    { k: "bibtex", label: "BibTeX" }
   ];
+  SITE.links.bibtex = "#bibtex";
   $("#ctaRow").innerHTML = linkDefs.filter(l => SITE.links[l.k] != null).map(l => {
     const href = SITE.links[l.k];
-    const disabled = href === "#" ? `data-disabled="true" title="Available after the review period"` : "";
+    const disabled = href === "#" ? `data-disabled="true" title="Coming soon"` : "";
     const tgt = href.startsWith("#") ? "" : `target="_blank" rel="noopener"`;
     return `<a class="btn ${l.primary ? "primary" : ""}" href="${href}" ${tgt} ${disabled}>${l.label}</a>`;
   }).join("");
@@ -185,6 +192,15 @@
   hBarChart($("#ablationChart"), ABLATION,
     { min: 20, max: 40, padL: 300, W: 760, fmt: (v, d) => d.ours ? v.toFixed(1) : `${v.toFixed(1)}  (−${(ABLATION[0].value - v).toFixed(1)})` });
   $("#ablationNote").innerHTML = ABLATION_NOTE;
+
+  /* ========================= BIBTEX ========================= */
+  $("#bibtexContent").textContent = BIBTEX;
+  $("#copyBibtex").addEventListener("click", () => {
+    navigator.clipboard.writeText(BIBTEX).then(() => {
+      const b = $("#copyBibtex"); b.textContent = "Copied"; b.classList.add("done");
+      setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1600);
+    });
+  });
 
   /* ========================= MEDIA HYDRATION ========================= */
   function hydrateMedia() {

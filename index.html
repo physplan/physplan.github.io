@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
-  <title>PhysPlan — Grounded Physical State Reasoning and Graph-Guided Optimization</title>
+  <title>PhysPlan — Grounded Physical State Reasoning and Graph-Guided Optimization (ICLR 2027)</title>
   <meta name="description" content="PhysPlan: a training-free image-to-video framework that represents a physical phenomenon as a grounded state graph and uses it to decide what, where, and when a frozen video diffusion model is guided." />
   <meta name="keywords" content="video generation, physical plausibility, scene graphs, training-free guidance, vision-language models" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://physplan.github.io/" />
-  <meta property="og:title" content="PhysPlan: Grounded Physical State Reasoning and Graph-Guided Optimization" />
+  <meta property="og:title" content="PhysPlan: Grounded Physical State Reasoning and Graph-Guided Optimization (ICLR 2027)" />
   <meta property="og:description" content="A state graph grounded in the observed frame decides what, where, and when a frozen video diffusion model is guided." />
-  <meta property="og:image" content="https://physplan.github.io/assets/twitter_banner.jpg" />
+  <meta property="og:image" content="https://physplan.github.io/assets/twitter_banner.jpg?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="PhysPlan: an ice cube melting on a tray, a cloth, and in a glass of water, with outcomes grounded in the scene." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PhysPlan: Grounded Physical State Reasoning and Graph-Guided Optimization" />
+  <meta name="twitter:title" content="PhysPlan: Grounded Physical State Reasoning and Graph-Guided Optimization (ICLR 2027)" />
   <meta name="twitter:description" content="A state graph grounded in the observed frame decides what, where, and when a frozen video diffusion model is guided." />
-  <meta name="twitter:image" content="https://physplan.github.io/assets/twitter_banner.jpg" />
+  <meta name="twitter:image" content="https://physplan.github.io/assets/twitter_banner.jpg?v=2" />
 
-  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="css/fonts/fonts.css" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -35,6 +36,7 @@
     <a href="#qualitative">Videos</a>
     <a href="#method">Method</a>
     <a href="#results">Results</a>
+    <a href="#bibtex">BibTeX</a>
   </nav>
 </header>
 
@@ -45,6 +47,7 @@
     <div class="container">
       <h1 class="hero-title" id="heroTitle"></h1>
       <p class="hero-tagline" id="heroTagline"></p>
+      <div class="venue" id="venue"></div>
       <div class="authors" id="authors"></div>
       <div class="affiliations" id="affiliations"></div>
       <div class="author-note" id="authorNote"></div>
@@ -149,6 +152,17 @@
       <p class="result-note" id="ablationNote"></p>
 
       <p class="paper-pointer">Per-domain results, VBench dimensions, the user-study protocol, failure analysis, and the full cost breakdown are in the paper.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BIBTEX ===================== -->
+  <section id="bibtex" class="section">
+    <div class="container narrow">
+      <h2 class="section-title">BibTeX</h2>
+      <div class="bibtex-box">
+        <button class="copy-btn" id="copyBibtex">Copy</button>
+        <pre id="bibtexContent"></pre>
+      </div>
     </div>
   </section>
 
