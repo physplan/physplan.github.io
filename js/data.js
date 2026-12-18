@@ -17,14 +17,14 @@ const SITE = {
 
   venue: "ICLR 2027",
 
-  // ---- Authors (camera-ready). aff = affiliation ids; mark = †/‡/* footnote marks.
+  // ---- Authors (camera-ready). aff = affiliation ids; mark = †/* footnote marks.
   authors: [
     { name: "Minh-Loi Nguyen",  aff: "1,2", mark: "†" },
     { name: "Xuan-Vu Le",       aff: "1,2", mark: "†" },
-    { name: "Trung-Nghia Le",   aff: "1,2", mark: "‡,*" },
+    { name: "Trung-Nghia Le",   aff: "1,2", mark: "*" },
     { name: "Tam V. Nguyen",    aff: "3" },
     { name: "Minh-Triet Tran",  aff: "1,2" },
-    { name: "Thanh-Toan Do",    aff: "4", mark: "‡" }
+    { name: "Thanh-Toan Do",    aff: "4", mark: "*" }
   ],
   affiliations: [
     { id: 1, name: "University of Science, Ho Chi Minh City, Vietnam" },
@@ -32,7 +32,7 @@ const SITE = {
     { id: 3, name: "University of Dayton, USA" },
     { id: 4, name: "Monash University, Australia" }
   ],
-  authorNote: "† Equal contribution   ‡ Co-supervising   * Corresponding author",
+  authorNote: "† Equal contribution   * Co-corresponding authors",
 
   abstract:
     "Video diffusion models (VDMs) synthesize photorealistic content, yet they often fail to follow the course " +
